@@ -200,9 +200,8 @@
        ========================================================================= */
     .hero {
       position: relative;
-      min-height: 820px;
-      height: 100vh;
-      max-height: 900px;
+      min-height: max(820px, 100vh);
+      height: auto;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -346,6 +345,39 @@
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.10);
       border-color: rgba(255, 255, 255, 0.34);
+    }
+
+
+    .hero-install {
+      margin: 0 0 22px;
+      padding: 16px 16px 14px;
+      border-radius: 12px;
+      background: rgba(9, 12, 18, 0.62);
+      border: 1px solid rgba(20, 184, 166, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-install h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      color: #F8FAFC;
+      margin-bottom: 10px;
+    }
+
+    .hero-install .install-copy-box {
+      background: rgba(7, 10, 16, 0.78);
+      border-color: rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+    }
+
+    .hero-install .oss-install-note {
+      color: rgba(226, 232, 240, 0.82);
+    }
+
+    .hero-install .oss-install-note a {
+      color: var(--teal-400);
     }
 
     .hero-meta-strip {
@@ -1362,7 +1394,6 @@
       .hero {
         min-height: 760px;
         height: auto;
-        max-height: none;
         align-items: flex-end;
       }
 
@@ -1611,6 +1642,14 @@
                 <path d="M3.5 8h9m0 0L8.5 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
+          </div>
+          <div class="hero-install" id="install">
+            <h2>Install on Omarchy</h2>
+            <div class="install-copy-box">
+              <code id="installCommand">curl -fsSL https://powerglide.app/install.sh | bash</code>
+              <button type="button" class="btn btn-secondary install-copy-btn" id="installCopyBtn">Copy</button>
+            </div>
+            <p class="oss-install-note">Run this command in your terminal to install the Arch package on Omarchy, then launch Powerglide to run Setup. You can inspect <a class="text-link" href="./install.sh">install.sh</a> or review the source on GitHub at <a class="text-link" href="https://github.com/powerglide-app/omarchy-powerglide" target="_blank" rel="noopener noreferrer">powerglide-app/omarchy-powerglide</a> before running it.</p>
           </div>
           <div class="hero-meta-strip">
             <div class="hero-meta-pill">
@@ -1980,7 +2019,7 @@
             <img
               id="omarchyShowcaseImg"
               src="./assets/ux/omarchy-bar-and-waybar.png"
-              alt="Omarchy Powerglide floating command bar, confirmation cards, takeover pause state, and Waybar status module"
+              alt="Omarchy desktop showing the Waybar and the floating Powerglide command bar"
             >
           </div>
 
@@ -1992,7 +2031,7 @@
               aria-selected="true"
               data-title="Bar & Waybar"
               data-src="./assets/ux/omarchy-bar-and-waybar.png"
-              data-alt="Omarchy Powerglide floating command bar, confirmation cards, takeover pause state, and Waybar status module"
+              data-alt="Omarchy desktop showing the Waybar and the floating Powerglide command bar"
               data-caption="The floating command bar expands downward only so replies, confirmations, and pause notices stay readable without ever taking focus from the tiled window underneath."
             >
               <span class="thumb-preview">
@@ -2000,7 +2039,7 @@
               </span>
               <span class="thumb-copy">
                 <span class="thumb-label">Bar &amp; Waybar</span>
-                <span class="thumb-desc">Floating overlay, confirmations &amp; tray</span>
+                <span class="thumb-desc">Floating command bar and Waybar</span>
               </span>
             </button>
 
@@ -2011,7 +2050,7 @@
               aria-selected="false"
               data-title="3-Step Setup"
               data-src="./assets/ux/omarchy-setup-redesign.png"
-              data-alt="Omarchy Powerglide 3-step native Setup wizard"
+              data-alt="Omarchy Powerglide 3-step Setup wizard checking the Linux desktop stack"
               data-caption="A focused 3-step onboarding flow checks your local model, verifies your desktop stack with copyable Arch fixes, and sets up non-colliding Omarchy shortcuts."
             >
               <span class="thumb-preview">
@@ -2028,16 +2067,16 @@
               class="thumb-btn"
               role="tab"
               aria-selected="false"
-              data-title="6-Pane Settings"
+              data-title="Settings"
               data-src="./assets/ux/omarchy-settings-redesign.png"
-              data-alt="Omarchy Powerglide 6-pane native Settings window"
+              data-alt="Omarchy Powerglide Settings window on the Safety &amp; App Policy pane"
               data-caption="Manage local-only privacy, Blocked and Confirm-Always app lists, voice preferences, and saved model profiles in a clean, auto-saving Settings window."
             >
               <span class="thumb-preview">
                 <img src="./assets/ux/omarchy-settings-redesign.png" alt="">
               </span>
               <span class="thumb-copy">
-                <span class="thumb-label">6-Pane Settings</span>
+                <span class="thumb-label">Settings</span>
                 <span class="thumb-desc">Safety lists, models &amp; voice controls</span>
               </span>
             </button>
@@ -2076,15 +2115,6 @@
                 <path d="M5 11l6-6M6.5 5H11v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-          </div>
-
-          <div class="oss-install">
-            <h3>Install on Omarchy</h3>
-            <div class="install-copy-box">
-              <code id="installCommand">curl -fsSL https://powerglide.app/install.sh | bash</code>
-              <button type="button" class="btn btn-secondary install-copy-btn" id="installCopyBtn">Copy</button>
-            </div>
-            <p class="oss-install-note">Run this command in your terminal to install the Arch package on Omarchy, then launch Powerglide to run Setup. You can inspect <a class="text-link" href="./install.sh">install.sh</a> or review the source on GitHub at <a class="text-link" href="https://github.com/powerglide-app/omarchy-powerglide" target="_blank" rel="noopener noreferrer">powerglide-app/omarchy-powerglide</a> before running it.</p>
           </div>
 
           <div class="oss-cta-band">
